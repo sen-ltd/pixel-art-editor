@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ピクセルアートエディタ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>ピクセルアートエディタ</h1>
+      <div class="header-actions">
+        <button id="undo-btn" class="btn icon-btn" title="Undo" data-i18n="undo" disabled>↩</button>
+        <button id="redo-btn" class="btn icon-btn" title="Redo" data-i18n="redo" disabled>↪</button>
+        <button id="clear-btn" class="btn" data-i18n="clear">クリア</button>
+        <button id="import-btn" class="btn" data-i18n="importImage">読込</button>
+        <button id="export-btn" class="btn btn-primary" data-i18n="exportPng">PNG 書き出し</button>
+        <input type="file" id="import-input" accept="image/*" hidden />
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Left panel: tools + palette -->
+      <aside class="left-panel">
+        <section class="tools-section">
+          <button class="btn tool-btn active" data-tool="pencil" title="Pencil (P)">✏️</button>
+          <button class="btn tool-btn" data-tool="eraser" title="Eraser (E)">🧹</button>
+          <button class="btn tool-btn" data-tool="fill" title="Fill (F)">🪣</button>
+          <button class="btn tool-btn" data-tool="line" title="Line (L)">╱</button>
+          <button class="btn tool-btn" data-tool="rect" title="Rectangle (R)">▭</button>
+          <button class="btn tool-btn" data-tool="eyedropper" title="Eyedropper (I)">💉</button>
+        </section>
+
+        <section class="rect-mode-section">
+          <button id="rect-mode-btn" class="btn btn-small">outline</button>
+        </section>
+
+        <section class="color-section">
+          <div class="label" data-i18n="palette">パレット</div>
+          <div id="palette" class="palette"></div>
+          <div class="label" data-i18n="customColor">カスタムカラー</div>
+          <div class="color-picker-row">
+            <div id="current-color" class="current-color-swatch"></div>
+            <input type="color" id="color-picker" value="#000000" />
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center: canvas -->
+      <main class="canvas-area">
+        <div class="canvas-wrapper" id="canvas-wrapper">
+          <canvas id="canvas"></canvas>
+          <canvas id="preview-canvas"></canvas>
+        </div>
+      </main>
+
+      <!-- Right panel: settings -->
+      <aside class="right-panel">
+        <section class="settings-section">
+          <div class="label" data-i18n="canvasSize">キャンバスサイズ</div>
+          <select id="size-select" class="select">
+            <option value="8">8 × 8</option>
+            <option value="16" selected>16 × 16</option>
+            <option value="32">32 × 32</option>
+            <option value="64">64 × 64</option>
+          </select>
+
+          <div class="label" data-i18n="zoom">ズーム</div>
+          <select id="zoom-select" class="select">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4" selected>4×</option>
+            <option value="8">8×</option>
+            <option value="16">16×</option>
+          </select>
+
+          <div class="label" data-i18n="gridLines">グリッド線</div>
+          <label class="toggle-label">
+            <input type="checkbox" id="grid-toggle" checked />
+            <span class="toggle-text" data-i18n="toggleGrid">切替</span>
+          </label>
+        </section>
+
+        <section class="layers-section">
+          <div class="label" data-i18n="layers">レイヤー</div>
+          <div class="layer-item active">
+            <span data-i18n="layer1">レイヤー 1</span>
+          </div>
+        </section>
+
+        <section class="shortcuts-section">
+          <div class="label">Shortcuts</div>
+          <div class="shortcuts-list">
+            <div class="shortcut"><kbd>P</kbd> Pencil</div>
+            <div class="shortcut"><kbd>E</kbd> Eraser</div>
+            <div class="shortcut"><kbd>F</kbd> Fill</div>
+            <div class="shortcut"><kbd>L</kbd> Line</div>
+            <div class="shortcut"><kbd>R</kbd> Rect</div>
+            <div class="shortcut"><kbd>I</kbd> Eyedrop</div>
+            <div class="shortcut"><kbd>Z</kbd> Undo</div>
+            <div class="shortcut"><kbd>⇧Z</kbd> Redo</div>
+            <div class="shortcut"><kbd>+</kbd><kbd>-</kbd> Zoom</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Status bar -->
+    <footer class="status-bar">
+      <span id="status">Ready</span>
+      <span class="coords-label" data-i18n="coords">座標</span>:
+      <span id="coords"></span>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
