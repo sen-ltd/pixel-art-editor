@@ -64,3 +64,10 @@ All state mutations in `pixel.js` are immutable — functions take a grid and re
 ## License
 
 MIT — Copyright (c) 2026 SEN LLC (SEN 合同会社)
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/pixel-art-editor/
+- 📝 dev.to: https://dev.to/sendotltd/a-pixel-art-editor-with-bresenham-lines-flood-fill-and-immutable-grid-state-337i
+<!-- /sen-publish:links -->
